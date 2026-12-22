@@ -1,0 +1,261 @@
+---
+import { getCollection } from 'astro:content';
+import { GUIDE_CATEGORIES, SITE, type GuideCategoryKey } from '@data/site';
+
+const currentPath = Astro.url.pathname;
+const allGuides = await getCollection('guides');
+const categoryOrder: GuideCategoryKey[] = [
+  'builds',
+  'weapons',
+  'combat',
+  'progression',
+  'getting-started',
+  'resources',
+];
+
+const categoryCounts = Object.fromEntries(
+  categoryOrder.map((key) => [key, allGuides.filter((g) => g.data.category === key).length])
+) as Record<GuideCategoryKey, number>;
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-800 bg-[#0d0e13]/95">
+  <div class="flex h-14 items-center justify-between gap-4 px-4 sm:px-5">
+    <!-- Left Brand -->
+    <a href="/" class="group flex shrink-0 items-center gap-2.5" aria-label="CALAMITY Wiki Home">
+      <img
+        src="/favicon.svg"
+        alt=""
+        width="30"
+        height="30"
+        class="h-7.5 w-7.5 rounded-md border border-slate-700/80 transition-colors group-hover:border-rose-500/60"
+      />
+      <div class="flex flex-col leading-none">
+        <span class="font-display text-sm font-bold tracking-tight text-stone-100">
+          CALAMITY
+        </span>
+        <span class="mt-0.5 font-mono text-[9.5px] tracking-[0.14em] text-slate-400 uppercase">
+          Wiki &amp; Guides
+        </span>
+      </div>
+    </a>
+
+    <!-- Right Controls: Inline Search + Mobile Drawer Trigger -->
+    <div class="flex flex-1 items-center justify-end gap-2.5">
+      <div class="relative w-full max-w-[300px]" id="inline-search-root">
+        <div class="flex items-center gap-2 rounded-md border border-slate-800 bg-[#13151b] px-3 py-1.5 transition-colors focus-within:border-rose-500/70 focus-within:bg-[#171a22]">
+          <svg class="h-3.5 w-3.5 shrink-0 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <label for="site-search-input" class="sr-only">Search {SITE.name}</label>
+          <input
+            id="site-search-input"
+            type="search"
+            placeholder="Search techniques, weapons, codes..."
+            autocomplete="off"
+            class="w-full min-w-0 bg-transparent text-xs text-stone-100 placeholder-slate-500 focus:outline-none sm:text-[13px]"
+          />
+          <kbd class="hidden shrink-0 rounded border border-slate-700 bg-[#1b1e26] px-1.5 py-0.5 font-mono text-[10px] text-slate-400 md:inline">Ctrl K</kbd>
+        </div>
+
+        <!-- Live Pagefind Results Dropdown -->
+        <div
+          id="site-search-dropdown"
+          class="absolute top-full right-0 z-50 mt-2 hidden max-h-[65dvh] w-full overflow-y-auto rounded-lg border border-slate-700 bg-[#13151b] p-2 shadow-2xl sm:w-[390px]"
+          role="region"
+          aria-label="Search results"
+        >
+          <div id="site-search-results" class="text-sm text-slate-300">
+            <p class="px-2.5 py-3 text-xs text-slate-400">
+              Type any technique, weapon, clan, or mechanic to search across all CALAMITY Wiki pages.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-nav-btn"
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border border-slate-800 bg-[#13151b] p-2 text-slate-300 transition-colors hover:border-slate-700 hover:text-stone-100 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Category & Resource Drawer (< lg) -->
+  <nav
+    id="mobile-nav-drawer"
+    class="hidden max-h-[75dvh] overflow-y-auto border-t border-slate-800 bg-[#111319] px-4 py-4 lg:hidden"
+    aria-label="Mobile navigation"
+  >
+    <div class="space-y-4">
+      <a
+        href="/"
+        aria-current={currentPath === '/' ? 'page' : undefined}
+        class:list={[
+          'flex items-center justify-between rounded-md border px-3 py-2 text-sm font-medium',
+          currentPath === '/'
+            ? 'border-rose-500/40 bg-rose-500/12 text-stone-100'
+            : 'border-slate-800 bg-[#0d0e13] text-slate-300',
+        ]}
+      >
+        <span>Overview</span>
+        <span class="font-mono text-[11px] text-slate-500">Home</span>
+      </a>
+
+      <div>
+        <div class="mb-2 px-1 font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+          Explore the Wiki
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          {categoryOrder.map((key) => (
+            <a
+              href={`/guides/?cat=${key}`}
+              class="flex items-center justify-between gap-2 rounded-md border border-slate-800 bg-[#0d0e13] px-3 py-2 text-xs font-medium text-slate-300 hover:text-stone-100"
+            >
+              <span class="truncate">{GUIDE_CATEGORIES[key].label}</span>
+              <span class="font-mono text-[11px] text-slate-500">{categoryCounts[key]}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div class="mb-2 px-1 font-mono text-[10px] font-semibold tracking-wider text-slate-500 uppercase">
+          Resources
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <a href="/tools/build-calculator/" class="rounded-md border border-slate-800 bg-[#0d0e13] px-3 py-2 text-xs font-medium text-slate-200">
+            Build Calculator
+          </a>
+          <a href="/guides/tier-list/" class="rounded-md border border-slate-800 bg-[#0d0e13] px-3 py-2 text-xs font-medium text-slate-200">
+            Tier List
+          </a>
+          <a href="/codes/" class="rounded-md border border-slate-800 bg-[#0d0e13] px-3 py-2 text-xs font-medium text-slate-200">
+            Codes Status
+          </a>
+          <a href="/guides/" class="rounded-md border border-slate-800 bg-[#0d0e13] px-3 py-2 text-xs font-medium text-slate-200">
+            All Guides
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const mobileBtn = document.getElementById('mobile-nav-btn');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        mobileDrawer.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+
+    const root = document.getElementById('inline-search-root');
+    const input = document.getElementById('site-search-input');
+    const dropdown = document.getElementById('site-search-dropdown');
+    const resultsBox = document.getElementById('site-search-results');
+    let pagefindPromise = null;
+
+    function loadPagefind() {
+      if (!pagefindPromise) {
+        pagefindPromise = import('/pagefind/pagefind.js')
+          .then(async (pf) => {
+            await pf.init();
+            return pf;
+          })
+          .catch(() => null);
+      }
+      return pagefindPromise;
+    }
+
+    function openDropdown() {
+      dropdown?.classList.remove('hidden');
+      loadPagefind();
+    }
+
+    function closeDropdown() {
+      dropdown?.classList.add('hidden');
+    }
+
+    input?.addEventListener('focus', () => {
+      if (input.value.trim().length > 0) openDropdown();
+      else loadPagefind();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (root && e.target instanceof Node && !root.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDropdown();
+        if (document.activeElement === input) input?.blur();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        input?.focus();
+        openDropdown();
+        return;
+      }
+      if (
+        e.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA' &&
+        document.activeElement?.tagName !== 'SELECT'
+      ) {
+        e.preventDefault();
+        input?.focus();
+        openDropdown();
+      }
+    });
+
+    let debounceTimer = null;
+    input?.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      const query = input.value.trim();
+      if (!query) {
+        resultsBox.innerHTML =
+          '<p class="px-2.5 py-3 text-xs text-slate-400">Type any technique, weapon, clan, or mechanic to search across all CALAMITY Wiki pages.</p>';
+        closeDropdown();
+        return;
+      }
+      openDropdown();
+      debounceTimer = setTimeout(async () => {
+        const pf = await loadPagefind();
+        if (!pf) {
+          resultsBox.innerHTML =
+            '<p class="px-2.5 py-3 text-xs text-slate-300">Search index is generated on production build (pnpm build).</p>';
+          return;
+        }
+        const search = await pf.search(query);
+        if (!search.results.length) {
+          resultsBox.innerHTML = `<p class="px-2.5 py-3 text-xs text-slate-400">No matches found for "${query.replace(/</g, '&lt;')}".</p>`;
+          return;
+        }
+        const items = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+        resultsBox.innerHTML = items
+          .map(
+            (item) => `
+            <a href="${item.url}" class="block rounded-md p-2.5 transition-colors hover:bg-[#1b1e26]">
+              <div class="font-medium text-stone-100">${item.meta?.title || item.url}</div>
+              <div class="mt-0.5 text-xs text-slate-400 line-clamp-2">${item.excerpt || ''}</div>
+            </a>`
+          )
+          .join('');
+      }, 140);
+    });
+  })();
+</script>

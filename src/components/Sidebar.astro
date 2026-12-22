@@ -1,0 +1,326 @@
+---
+import { getCollection } from 'astro:content';
+import { ACTIVE_CODES } from '@data/codes';
+import { GUIDE_CATEGORIES, SITE, type GuideCategoryKey } from '@data/site';
+
+const currentPath = Astro.url.pathname;
+const allGuides = await getCollection('guides');
+
+// Resolve active category when viewing an individual guide page
+let activeGuideCategory: GuideCategoryKey | null = null;
+if (currentPath.startsWith('/guides/') && currentPath !== '/guides/') {
+  const slug = currentPath.replace(/^\/guides\//, '').replace(/\/$/, '');
+  const matched = allGuides.find((g) => g.id === slug);
+  if (matched) activeGuideCategory = matched.data.category;
+}
+
+const categoryItems: Array<{
+  key: GuideCategoryKey;
+  label: string;
+  count: number;
+  icon: string;
+}> = [
+  {
+    key: 'builds',
+    label: GUIDE_CATEGORIES.builds.label,
+    count: allGuides.filter((g) => g.data.category === 'builds').length,
+    icon: 'layers',
+  },
+  {
+    key: 'weapons',
+    label: GUIDE_CATEGORIES.weapons.label,
+    count: allGuides.filter((g) => g.data.category === 'weapons').length,
+    icon: 'sword',
+  },
+  {
+    key: 'combat',
+    label: GUIDE_CATEGORIES.combat.label,
+    count: allGuides.filter((g) => g.data.category === 'combat').length,
+    icon: 'shield',
+  },
+  {
+    key: 'progression',
+    label: GUIDE_CATEGORIES.progression.label,
+    count: allGuides.filter((g) => g.data.category === 'progression').length,
+    icon: 'compass',
+  },
+  {
+    key: 'getting-started',
+    label: GUIDE_CATEGORIES['getting-started'].label,
+    count: allGuides.filter((g) => g.data.category === 'getting-started').length,
+    icon: 'book',
+  },
+  {
+    key: 'resources',
+    label: GUIDE_CATEGORIES.resources.label,
+    count: allGuides.filter((g) => g.data.category === 'resources').length,
+    icon: 'link',
+  },
+];
+
+const isHome = currentPath === '/';
+const isCalc = currentPath.startsWith('/tools/build-calculator');
+const isTierList = currentPath.startsWith('/guides/tier-list');
+const isCodes = currentPath.startsWith('/codes');
+const isAllGuides = currentPath === '/guides/';
+const isAbout = currentPath.startsWith('/about') || currentPath.startsWith('/contact');
+---
+
+<aside
+  class="fixed top-14 bottom-0 left-0 z-40 hidden w-[232px] flex-col justify-between overflow-y-auto border-r border-slate-800 bg-[#0d0e13] px-3 py-4 lg:flex"
+  aria-label="Wiki categories and resources"
+>
+  <div class="space-y-6">
+    <!-- Primary Overview Item -->
+    <div>
+      <a
+        href="/"
+        aria-current={isHome ? 'page' : undefined}
+        class:list={[
+          'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium transition-colors',
+          isHome
+            ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+            : 'border border-transparent text-slate-300 hover:bg-[#151821] hover:text-stone-100',
+        ]}
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Overview</span>
+      </a>
+    </div>
+
+    <!-- EXPLORE THE WIKI (Categories with live counts) -->
+    <div>
+      <div class="mb-2 px-3 font-mono text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
+        Explore the Wiki
+      </div>
+      <ul class="space-y-0.5" id="sidebar-category-list">
+        {categoryItems.map((cat) => {
+          const isActive = activeGuideCategory === cat.key && !isTierList;
+          return (
+            <li>
+              <a
+                href={`/guides/?cat=${cat.key}`}
+                data-sidebar-cat={cat.key}
+                class:list={[
+                  'sidebar-cat-link group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+                  isActive
+                    ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+                    : 'border border-transparent text-slate-400 hover:bg-[#151821] hover:text-stone-100',
+                ]}
+              >
+                <span class="flex min-w-0 items-center gap-2.5">
+                  {cat.icon === 'layers' && (
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="m12 2 9 5-9 5-9-5 9-5Z" />
+                      <path d="m3 12 9 5 9-5" />
+                      <path d="m3 17 9 5 9-5" />
+                    </svg>
+                  )}
+                  {cat.icon === 'sword' && (
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M14.5 17.5 3 6V3h3l11.5 11.5" />
+                      <path d="m13 19 6-6" />
+                      <path d="m16 16 4 4" />
+                      <path d="m19 21 2-2" />
+                    </svg>
+                  )}
+                  {cat.icon === 'shield' && (
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    </svg>
+                  )}
+                  {cat.icon === 'compass' && (
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                    </svg>
+                  )}
+                  {cat.icon === 'book' && (
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    </svg>
+                  )}
+                  {cat.icon === 'link' && (
+                    <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  )}
+                  <span class="truncate">{cat.label}</span>
+                </span>
+                <span class="shrink-0 font-mono text-[11px] text-slate-500 group-hover:text-slate-300">
+                  {cat.count}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <!-- RESOURCES (Interactive Tools, Trackers & Editorial) -->
+    <div>
+      <div class="mb-2 px-3 font-mono text-[10px] font-semibold tracking-[0.12em] text-slate-500 uppercase">
+        Resources
+      </div>
+      <ul class="space-y-0.5">
+        <li>
+          <a
+            href="/tools/build-calculator/"
+            aria-current={isCalc ? 'page' : undefined}
+            class:list={[
+              'group flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+              isCalc
+                ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+                : 'border border-transparent text-slate-400 hover:bg-[#151821] hover:text-stone-100',
+            ]}
+          >
+            <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="9" cy="6" r="2" fill="#0d0e13" />
+              <circle cx="15" cy="12" r="2" fill="#0d0e13" />
+              <circle cx="11" cy="18" r="2" fill="#0d0e13" />
+            </svg>
+            <span class="truncate">Build Calculator</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/guides/tier-list/"
+            aria-current={isTierList ? 'page' : undefined}
+            class:list={[
+              'group flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+              isTierList
+                ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+                : 'border border-transparent text-slate-400 hover:bg-[#151821] hover:text-stone-100',
+            ]}
+          >
+            <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+              <path d="M4 22h16" />
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
+            <span class="truncate">Tier List</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/codes/"
+            aria-current={isCodes ? 'page' : undefined}
+            class:list={[
+              'group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+              isCodes
+                ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+                : 'border border-transparent text-slate-400 hover:bg-[#151821] hover:text-stone-100',
+            ]}
+          >
+            <span class="flex min-w-0 items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M12 8v13" />
+                <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+                <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+              </svg>
+              <span class="truncate">Codes Status</span>
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">{ACTIVE_CODES.length}</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/guides/"
+            aria-current={isAllGuides ? 'page' : undefined}
+            class:list={[
+              'group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+              isAllGuides
+                ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+                : 'border border-transparent text-slate-400 hover:bg-[#151821] hover:text-stone-100',
+            ]}
+          >
+            <span class="flex min-w-0 items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6" />
+                <line x1="8" y1="12" x2="21" y2="12" />
+                <line x1="8" y1="18" x2="21" y2="18" />
+                <circle cx="4" cy="6" r="1" fill="currentColor" />
+                <circle cx="4" cy="12" r="1" fill="currentColor" />
+                <circle cx="4" cy="18" r="1" fill="currentColor" />
+              </svg>
+              <span class="truncate">All Guides</span>
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">{allGuides.length}</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/about/"
+            aria-current={isAbout ? 'page' : undefined}
+            class:list={[
+              'group flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+              isAbout
+                ? 'border border-rose-500/35 bg-rose-500/12 text-stone-100'
+                : 'border border-transparent text-slate-400 hover:bg-[#151821] hover:text-stone-100',
+            ]}
+          >
+            <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <circle cx="12" cy="8" r="0.5" fill="currentColor" />
+            </svg>
+            <span class="truncate">About this wiki</span>
+          </a>
+        </li>
+        <li>
+          <a
+            href={SITE.officialLinks.robloxSearch}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between gap-2 rounded-lg border border-transparent px-3 py-2 text-[13px] font-medium text-slate-400 transition-colors hover:bg-[#151821] hover:text-stone-100"
+          >
+            <span class="flex min-w-0 items-center gap-2.5">
+              <svg class="h-4 w-4 shrink-0 text-slate-400 group-hover:text-stone-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              <span class="truncate">CALAMITY on Roblox</span>
+            </span>
+            <span class="font-mono text-[11px] text-slate-500">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Quiet Bottom Editorial Signature -->
+  <div class="mt-8 border-t border-slate-800/80 px-3 pt-4">
+    <p class="text-[11px] leading-relaxed text-slate-500">
+      An independent, unofficial {SITE.gameName} Roblox wiki.
+    </p>
+  </div>
+</aside>
+
+<script is:inline>
+  (() => {
+    if (window.location.pathname !== '/guides/') return;
+    const cat = new URLSearchParams(window.location.search).get('cat');
+    if (!cat) return;
+    document.querySelectorAll('.sidebar-cat-link').forEach((el) => {
+      const match = el.getAttribute('data-sidebar-cat') === cat;
+      el.classList.toggle('border-rose-500/35', match);
+      el.classList.toggle('bg-rose-500/12', match);
+      el.classList.toggle('text-stone-100', match);
+      el.classList.toggle('border-transparent', !match);
+      el.classList.toggle('text-slate-400', !match);
+    });
+  })();
+</script>

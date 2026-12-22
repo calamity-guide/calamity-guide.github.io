@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Privacy Policy | ${SITE.titleSuffix}`}
+  description="Privacy Policy for calamity.click explaining cookies, analytics, third-party advertising, and contact data."
+  canonicalPath="/privacy/"
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <h1 class="font-display text-3xl font-bold text-stone-100">Privacy Policy</h1>
+    <p class="mt-2 font-mono text-xs text-slate-400">Effective Date: December 21, 2026</p>
+    <div class="wiki-prose mt-6">
+      <p>
+        This Privacy Policy describes how <strong>{SITE.name} ({SITE.domain})</strong> handles information when you visit our website.
+      </p>
+      <h2>1. Information We Collect</h2>
+      <p>
+        {SITE.domain} is a static informational wiki and does not require account registration, login, or Roblox credentials. <strong>Never share your Roblox password or account cookies with any wiki site.</strong>
+      </p>
+      <ul>
+        <li><strong>Build Calculator URLs:</strong> Selections made in our Build Calculator stay in your browser and are optionally encoded into the page query string (<code>?b=...</code>) so you can share builds.</li>
+        <li><strong>Server &amp; Edge Logs:</strong> Our hosting provider (Cloudflare Pages) may process standard request metadata (IP address, user agent, requested URL) for security, DDoS protection, and delivery.</li>
+        <li><strong>Direct Emails:</strong> If you email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>, we use your message solely to respond to your inquiry or apply wiki corrections.</li>
+      </ul>
+      <h2>2. Analytics &amp; Advertising Cookies</h2>
+      <p>
+        We may use privacy-focused web analytics and third-party advertising partners (such as Google AdSense) to keep this wiki free. Third-party ad vendors, including Google, may use cookies to serve ads based on a visitor's prior visits to this website or other websites. Visitors may opt out of personalized advertising through <a href="https://adssettings.google.com/" target="_blank" rel="noopener nofollow">Google Ads Settings</a>.
+      </p>
+      <h2>3. Embedded Third-Party Content</h2>
+      <p>
+        Some guides include click-to-play YouTube embeds powered by <code>youtube-nocookie.com</code>. No YouTube player scripts load until you explicitly click play.
+      </p>
+      <h2>4. Contact</h2>
+      <p>
+        For privacy questions or data removal requests, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

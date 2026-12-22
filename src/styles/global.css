@@ -1,0 +1,432 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Maxroll PoE2 / Gaming Portal Obsidian Charcoal neutrals + Single Cursed Crimson accent */
+@theme {
+  /* Crisp cool-neutral obsidian / charcoal scale */
+  --color-slate-50: #f6f7f9;
+  --color-slate-100: #eceff4;
+  --color-slate-200: #d8dde6;
+  --color-slate-300: #b7c0ce;
+  --color-slate-400: #8e97a8;
+  --color-slate-500: #6d7687;
+  --color-slate-600: #4c5363;
+  --color-slate-700: #323848;
+  --color-slate-800: #222632;
+  --color-slate-900: #13151b;
+  --color-slate-950: #0b0c10;
+
+  --color-stone-100: #f1f3f6;
+
+  /* Single Primary Accent: Cursed Seal Crimson */
+  --color-rose-50: #fdf2f3;
+  --color-rose-100: #fbe4e6;
+  --color-rose-200: #f5c6cb;
+  --color-rose-300: #ed99a3;
+  --color-rose-400: #e66a78;
+  --color-rose-500: #c93b4b;
+  --color-rose-600: #b3303f;
+  --color-rose-700: #912432;
+  --color-rose-800: #6d1c27;
+  --color-rose-900: #4a151d;
+  --color-rose-950: #280c10;
+}
+
+@layer base {
+  :root {
+    --bg-base: #0b0c10;
+    --bg-surface: #13151b;
+    --bg-elevated: #1b1e26;
+    --bg-inset: #0e1015;
+    --border-subtle: #222632;
+    --border-strong: #323848;
+    --text-primary: #f1f3f6;
+    --text-secondary: #a7b0bf;
+    --text-muted: #707989;
+    --accent: #c93b4b;
+    --accent-hover: #db4858;
+    --accent-text: #e66a78;
+    --accent-soft: rgba(201, 59, 75, 0.12);
+    --accent-border: rgba(201, 59, 75, 0.45);
+  }
+
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Source Sans 3', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-color: #2b303e #0b0c10;
+    scrollbar-width: thin;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-base);
+    overflow-x: clip;
+    caret-color: var(--accent-text);
+    letter-spacing: 0.01em;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Bricolage Grotesque', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: rgba(201, 59, 75, 0.34);
+    color: #f8fafc;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b0c10;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #282d3a;
+    border-radius: 5px;
+    border: 2px solid #0b0c10;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4154;
+  }
+}
+
+/* Editorial Channel Section Header (Maxroll / Gaming Portal Signature) */
+.section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-bar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Bricolage Grotesque', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.section-bar-square {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Full-Bleed Overlay Bento Feature Card */
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  transition: border-color 180ms ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-strong);
+}
+
+.bento-card .bento-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover .bento-img {
+  transform: scale(1.035);
+}
+
+.bento-card .bento-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.8);
+  background: linear-gradient(180deg, rgba(11, 12, 16, 0.08) 25%, rgba(11, 12, 16, 0.78) 68%, rgba(11, 12, 16, 0.96) 100%);
+}
+
+/* Modular Maxroll-style flat elevated surfaces */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.625rem;
+}
+
+.surface-elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.625rem;
+}
+
+.surface-inset {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: #4c5363;
+  background-color: var(--bg-elevated);
+}
+
+.kbd-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm, high-readability editorial prose for MDX guides (calibrated for dark-mode legibility) */
+.wiki-prose {
+  color: #d3d8e2;
+  font-size: 1.075rem;
+  line-height: 1.95;
+  letter-spacing: 0.014em;
+  max-width: 72ch;
+  overflow-wrap: break-word;
+}
+
+.wiki-prose h2 {
+  color: var(--text-primary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  scroll-margin-top: 5.5rem;
+}
+
+.wiki-prose h3 {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin-top: 2.15rem;
+  margin-bottom: 0.65rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.wiki-prose h4 {
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 1.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.wiki-prose p {
+  margin-top: 1.05rem;
+  margin-bottom: 1.05rem;
+  line-height: 1.98;
+}
+
+.wiki-prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(230, 106, 120, 0.65);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.wiki-prose a:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-text);
+}
+
+.wiki-prose strong {
+  color: #f7f8fa;
+  font-weight: 600;
+}
+
+.wiki-prose ul,
+.wiki-prose ol {
+  margin-top: 1.1rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.wiki-prose li {
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+  line-height: 1.95;
+}
+
+.wiki-prose li::marker {
+  color: var(--text-muted);
+}
+
+.wiki-prose blockquote {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  margin: 1.4rem 0;
+  padding: 1.05rem 1.35rem;
+  border-radius: 0.5rem;
+  color: #dce1ea;
+  line-height: 1.85;
+  font-style: normal;
+}
+
+.wiki-prose img {
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-subtle);
+  margin: 1.65rem 0;
+}
+
+.wiki-prose code:not(pre code) {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.3rem;
+  padding: 0.12rem 0.38rem;
+  font-size: 0.86em;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+
+/* Responsive horizontal-scroll tables */
+.wiki-prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-size: 0.94rem;
+  letter-spacing: 0.008em;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+}
+
+.wiki-prose thead {
+  background: var(--bg-elevated);
+}
+
+.wiki-prose th {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.wiki-prose td {
+  padding: 0.78rem 1rem;
+  line-height: 1.68;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.wiki-prose tbody tr:nth-child(2n) {
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.wiki-prose tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wiki-prose tbody tr:hover {
+  background: rgba(255, 255, 255, 0.032);
+}
+
+/* Prevent iOS Safari zoom on inputs */
+@media (max-width: 600px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

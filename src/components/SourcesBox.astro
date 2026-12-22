@@ -1,0 +1,40 @@
+---
+import { SITE } from '@data/site';
+
+interface Props {
+  updatedDate: string;
+  sources?: Array<{ label: string; note: string }>;
+}
+
+const { updatedDate, sources = [] } = Astro.props;
+---
+
+<aside class="mt-10 rounded-lg border border-slate-800 bg-[#13151b] p-5 text-xs text-slate-400">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+    <span class="font-semibold uppercase tracking-wider text-slate-200">
+      Sources &amp; Editorial Verification
+    </span>
+    <span class="font-mono text-slate-400">
+      Last verified: <strong class="text-slate-200">{updatedDate}</strong> · Early Access
+    </span>
+  </div>
+  <p class="mt-3 leading-relaxed">
+    CALAMITY is in active Early Access by {SITE.developer}, so point costs, drop tables, and balance values may change between patches. We verify mechanics against live gameplay footage, in-game creation menus, and community patch logs rather than guessing unconfirmed numbers.
+  </p>
+  {sources.length > 0 && (
+    <ul class="mt-3 list-disc space-y-1 pl-4 text-slate-400">
+      {sources.map((src) => (
+        <li>
+          <strong class="text-slate-200">{src.label}:</strong> {src.note}
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="mt-3">
+    Spotted a patch change or outdated value?{' '}
+    <a href="/contact/" class="text-stone-100 underline decoration-rose-400/70 underline-offset-2 hover:text-rose-400">
+      Report an update via our contact page
+    </a>{' '}
+    or email <a href={`mailto:${SITE.contactEmail}`} class="text-slate-200 underline decoration-slate-600 underline-offset-2 hover:text-stone-100">{SITE.contactEmail}</a>.
+  </p>
+</aside>

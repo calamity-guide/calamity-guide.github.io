@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Disclaimer | ${SITE.titleSuffix}`}
+  description="Unofficial fan site disclaimer for calamity.click covering Roblox, Sushi Deluxe Studios, and Jujutsu Kaisen trademarks."
+  canonicalPath="/disclaimer/"
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <h1 class="font-display text-3xl font-bold text-stone-100">Unofficial Fan Site Disclaimer</h1>
+    <div class="wiki-prose mt-6">
+      <p>
+        <strong>{SITE.name} ({SITE.domain})</strong> is an independent, unofficial fan-made wiki and strategy tool website. We are <strong>not affiliated with, endorsed by, sponsored by, or officially connected to</strong>:
+      </p>
+      <ul>
+        <li><strong>{SITE.developer}</strong> (creators of the Roblox game CALAMITY)</li>
+        <li><strong>Roblox Corporation</strong></li>
+        <li><strong>Gege Akutami, Shueisha, MAPPA, or any official Jujutsu Kaisen rights holders</strong></li>
+      </ul>
+      <h2>Game Accuracy &amp; Early Access Notice</h2>
+      <p>
+        All game names, terms, icons, mechanics, and trademarks mentioned on this site remain the property of their respective owners and are used strictly for informational, educational, and gameplay guide purposes. Because CALAMITY is in active Early Access, point costs, weapon locations, and balance stats may change at any time without notice.
+      </p>
+      <h2>Not Affiliated with Terraria Calamity Mod</h2>
+      <p>
+        This website covers only the Roblox game <strong>CALAMITY</strong> and has no connection to the <em>Terraria Calamity Mod</em>.
+      </p>
+      <p>
+        Questions or rights inquiries can be sent to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

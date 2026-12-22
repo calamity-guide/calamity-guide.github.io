@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-21T21:30:00+08:00",
+  "generator": "Nano Banana (image-generator subagent)",
+  "palette": "Obsidian charcoal neutrals (#0b0c10-#1b1e26) + single Cursed Crimson accent (#c93b4b)",
+  "assets": [
+    {
+      "file": "public/images/hero-calamity.jpg",
+      "usage": "Homepage full-bleed hero banner & Beginner Guide cover",
+      "prompt": "16:9 widescreen dark anime action RPG key art banner: midnight Japanese cursed shrine atop rain-slicked stone steps, hooded sorcerer silhouette on right third with thin deep crimson cursed energy wisps, dark charcoal negative space on left 45% for clean headline overlay."
+    },
+    {
+      "file": "public/images/cover-playful-cloud.jpg",
+      "usage": "Weapons hub tile, Playful Cloud & Weapons guides cover",
+      "prompt": "16:9 dark anime RPG close-up: weathered dark-crimson lacquered three-section wooden cursed staff linked by forged iron rings on wet obsidian stone beside a dark katana hilt."
+    },
+    {
+      "file": "public/images/cover-build-calculator.jpg",
+      "usage": "Build Calculator banner, sidebar promo card, Best Builds & Creation guides cover",
+      "prompt": "16:9 dark anime RPG key art: top-angled matte obsidian stone war table with purely geometric abstract talisman seals, iron rings, and glowing deep-crimson energy threads forming a build constellation."
+    },
+    {
+      "file": "public/images/cover-cursed-techniques.jpg",
+      "usage": "Tier List hub tile, Tier List & Cursed Techniques guides cover",
+      "prompt": "16:9 dark anime RPG key art: colossal weathered dark wooden Torii gate and ruined ancient Japanese shrine in charcoal night fog with razor-thin deep crimson slashes."
+    },
+    {
+      "file": "public/images/cover-clans-builds.jpg",
+      "usage": "Guides index banner, Builds category strip, Clans guide cover",
+      "prompt": "16:9 dark anime RPG environment key art: shadowy ancient Japanese clan courtyard at night, wet dark stone paving, dimly lit shoji screens, solitary deep crimson paper lantern."
+    },
+    {
+      "file": "public/images/cover-combat-vows.jpg",
+      "usage": "Combat & Vows category strip, Heavenly Restriction, Binding Vows & Controls guides cover",
+      "prompt": "16:9 dark anime RPG key art: rain-drenched dark stone alley katana parry throwing crisp deep-crimson sparks against pitch-charcoal shadows."
+    },
+    {
+      "file": "public/images/cover-progression-world.jpg",
+      "usage": "Progression & World category strip, Grade, Leveling, Map/Bosses & Curse User guides cover",
+      "prompt": "16:9 moody dark anime RPG panoramic environment: abandoned concrete cursed warehouse district and misty mountain shrine with a faint translucent deep-crimson barrier veil on the horizon."
+    },
+    {
+      "file": "public/images/cover-codes-resources.jpg",
+      "usage": "Codes page banner, Codes hub tile, Community & Trello/Discord guides cover",
+      "prompt": "16:9 dark anime RPG editorial still-life: dark rolled parchment scrolls bound with a deep crimson silk cord and abstract geometric crimson wax seal beside dark iron keys on charcoal slate."
+    }
+  ]
+}

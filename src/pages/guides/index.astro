@@ -1,0 +1,194 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import {
+  GUIDE_CATEGORIES,
+  SITE,
+  SITE_IMAGES,
+  getGuideCover,
+  type GuideCategoryKey,
+} from '@data/site';
+
+const allGuides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const categoryKeys = Object.keys(GUIDE_CATEGORIES) as GuideCategoryKey[];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'CALAMITY Roblox Guides & Wiki Hub',
+  url: `${SITE.url}/guides/`,
+  description: 'Browse all verified CALAMITY Roblox guides covering Playful Cloud, Cursed Techniques, Clans, Build Points, Binding Vows, Grade Progression, and Bosses.',
+};
+---
+
+<BaseLayout
+  title={`All CALAMITY Roblox Guides & Wiki Pages | ${SITE.titleSuffix}`}
+  description="Complete directory of CALAMITY Roblox guides: Playful Cloud, Cursed Techniques, Tier List, Clans, Perks & Flaws, Heavenly Restriction, Binding Vows, Raids, and Controls."
+  canonicalPath="/guides/"
+  jsonLd={jsonLd}
+>
+  <div data-pagefind-body>
+    <!-- Compact Atmospheric Banner Header -->
+    <section class="relative overflow-hidden border-b border-slate-800 bg-[#0b0c10]">
+      <div class="pointer-events-none absolute inset-0">
+        <img
+          src={SITE_IMAGES.clans.src}
+          alt=""
+          width="1600"
+          height="900"
+          loading="eager"
+          class="h-full w-full object-cover object-center opacity-45"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b0c10] via-[#0b0c10]/85 to-[#0b0c10]/40" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-transparent to-[#0b0c10]/50" />
+      </div>
+
+      <div class="relative mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:py-11">
+        <h1 class="font-display text-3xl font-bold text-stone-100 sm:text-4xl">
+          All CALAMITY Roblox Guides
+        </h1>
+        <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          Filter {allGuides.length} verified Early Access guides by topic, or open the{' '}
+          <a href="/tools/build-calculator/" class="text-stone-100 underline decoration-rose-400/70 underline-offset-3 hover:text-rose-400">
+            20-Point Build Calculator
+          </a>{' '}
+          to plan your character slot interactively.
+        </p>
+
+        <!-- Clean Segmented Filter Bar -->
+        <div class="mt-6 flex flex-wrap gap-2" id="guide-filters">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-chip cursor-pointer rounded-md border border-rose-500/50 bg-rose-500/15 px-3.5 py-1.5 font-mono text-xs font-semibold text-stone-100 transition-colors"
+          >
+            All ({allGuides.length})
+          </button>
+          {categoryKeys.map((key) => {
+            const count = allGuides.filter((g) => g.data.category === key).length;
+            return (
+              <button
+                type="button"
+                data-filter={key}
+                class="filter-chip cursor-pointer rounded-md border border-slate-800 bg-[#13151b] px-3.5 py-1.5 font-mono text-xs text-slate-300 transition-colors hover:border-slate-600 hover:text-stone-100"
+              >
+                {GUIDE_CATEGORIES[key].label} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 py-9 sm:px-6">
+      <div class="section-bar">
+        <h2 class="section-bar-title">
+          <span class="section-bar-square" aria-hidden="true"></span>
+          <span>Guide Directory</span>
+        </h2>
+        <span class="font-mono text-xs text-slate-500">{allGuides.length} guides</span>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="guides-grid">
+        {allGuides.map((g) => {
+          const cover = getGuideCover(g.id, g.data.category);
+          return (
+            <a
+              href={`/guides/${g.id}/`}
+              data-category={g.data.category}
+              class="guide-card surface-card group flex flex-col overflow-hidden transition-colors hover:border-slate-600 hover:bg-[#171a22]"
+            >
+              <div class="relative aspect-[16/9] w-full overflow-hidden border-b border-slate-800 bg-[#0e1015]">
+                <img
+                  src={cover.src}
+                  alt={cover.alt}
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0c10]/85 via-transparent to-transparent" />
+                <div class="absolute bottom-2.5 left-3 flex items-center gap-2">
+                  <span class="rounded bg-[#0b0c10]/85 px-2 py-0.5 font-mono text-[10px] font-medium text-slate-200 ring-1 ring-slate-700/80">
+                    {GUIDE_CATEGORIES[g.data.category].label}
+                  </span>
+                  {g.data.trendingBadge && (
+                    <span class="rounded bg-rose-500/90 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
+                      {g.data.trendingBadge}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between p-4">
+                <div>
+                  <h3 class="font-display text-lg font-bold leading-snug text-stone-100 transition-colors group-hover:text-white">
+                    {g.data.shortTitle || g.data.title}
+                  </h3>
+                  <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-400">
+                    {g.data.description}
+                  </p>
+                </div>
+                <div class="mt-4 flex items-center justify-between border-t border-slate-800/80 pt-3 font-mono text-xs text-slate-500">
+                  <span>Updated {g.data.updatedDate}</span>
+                  <span class="text-slate-300 transition-colors group-hover:text-rose-400">Read →</span>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.guide-card');
+      const sidebarLinks = document.querySelectorAll('.sidebar-cat-link');
+
+      function applyFilter(target, syncUrl = true) {
+        const valid = Array.from(chips).some((c) => c.getAttribute('data-filter') === target);
+        const resolved = valid ? target : 'all';
+
+        chips.forEach((c) => {
+          const active = c.getAttribute('data-filter') === resolved;
+          c.className = active
+            ? 'filter-chip cursor-pointer rounded-md border border-rose-500/50 bg-rose-500/15 px-3.5 py-1.5 font-mono text-xs font-semibold text-stone-100 transition-colors'
+            : 'filter-chip cursor-pointer rounded-md border border-slate-800 bg-[#13151b] px-3.5 py-1.5 font-mono text-xs text-slate-300 transition-colors hover:border-slate-600 hover:text-stone-100';
+        });
+
+        cards.forEach((card) => {
+          const match = resolved === 'all' || card.getAttribute('data-category') === resolved;
+          card.classList.toggle('hidden', !match);
+        });
+
+        sidebarLinks.forEach((el) => {
+          const match = resolved !== 'all' && el.getAttribute('data-sidebar-cat') === resolved;
+          el.classList.toggle('border-rose-500/35', match);
+          el.classList.toggle('bg-rose-500/12', match);
+          el.classList.toggle('text-stone-100', match);
+          el.classList.toggle('border-transparent', !match);
+          el.classList.toggle('text-slate-400', !match);
+        });
+
+        if (syncUrl) {
+          const url = new URL(window.location.href);
+          if (resolved === 'all') url.searchParams.delete('cat');
+          else url.searchParams.set('cat', resolved);
+          window.history.replaceState({}, '', url.toString());
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          applyFilter(chip.getAttribute('data-filter') || 'all', true);
+        });
+      });
+
+      const initialCat = new URLSearchParams(window.location.search).get('cat');
+      if (initialCat) applyFilter(initialCat, false);
+    })();
+  </script>
+</BaseLayout>

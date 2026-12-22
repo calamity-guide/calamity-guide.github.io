@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Terms of Use | ${SITE.titleSuffix}`}
+  description="Terms of Use governing access to guides and interactive tools on calamity.click."
+  canonicalPath="/terms/"
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <h1 class="font-display text-3xl font-bold text-stone-100">Terms of Use</h1>
+    <p class="mt-2 font-mono text-xs text-slate-400">Last Updated: December 21, 2026</p>
+    <div class="wiki-prose mt-6">
+      <p>
+        By accessing or using <strong>{SITE.domain}</strong>, you agree to these Terms of Use.
+      </p>
+      <h2>1. Informational Use Only</h2>
+      <p>
+        All guides, tier lists, point calculations, and code trackers on {SITE.name} are provided “as is” for general gameplay reference. We do not guarantee uninterrupted accuracy across rapid Early Access patches and are not responsible for in-game slot wipes or character choices.
+      </p>
+      <h2>2. Intellectual Property</h2>
+      <p>
+        Original written guides, page layouts, and calculator source code on {SITE.domain} belong to {SITE.name}. Game trademarks, character names, and mechanics belong to their respective owners (see our <a href="/disclaimer/">Disclaimer</a>).
+      </p>
+      <h2>3. External Links</h2>
+      <p>
+        Links to external services (such as Roblox, Discord, or YouTube) are provided for convenience. We do not control external sites and encourage players to verify invite URLs before logging in anywhere.
+      </p>
+      <h2>4. Contact</h2>
+      <p>
+        Questions regarding these terms may be directed to <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

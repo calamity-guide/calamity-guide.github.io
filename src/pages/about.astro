@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`About ${SITE.name} | ${SITE.titleSuffix}`}
+  description="Learn how calamity.click verifies CALAMITY Roblox build points, weapon paths, and Early Access patch updates."
+  canonicalPath="/about/"
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6" data-pagefind-body>
+    <h1 class="font-display text-3xl font-bold text-stone-100">About {SITE.name}</h1>
+    <div class="wiki-prose mt-6">
+      <p>
+        <strong>{SITE.name} ({SITE.domain})</strong> is an independent, player-maintained reference hub and interactive build planner dedicated exclusively to <strong>CALAMITY</strong>, the <em>Jujutsu Kaisen</em>-inspired open-world Roblox Action RPG developed by <strong>{SITE.developer}</strong>.
+      </p>
+      <h2>Why We Built This Site</h2>
+      <p>
+        CALAMITY launched into Early Access on December 16, 2026 with a deep 20-point character creation system where locking the wrong Clan, Cursed Technique, or Flaw can force a full slot wipe. Most third-party articles only summarize basics without interactive tools or transparent verification. We built <code>calamity.click</code> to solve two concrete player problems:
+      </p>
+      <ul>
+        <li>
+          <strong>Interactive Build Planning:</strong> Our <a href="/tools/build-calculator/">20-Point Build Calculator</a> models Clan point discounts, stat modifiers, Flaw refunds, and Cursed Energy constraints before you spend a slot.
+        </li>
+        <li>
+          <strong>Honest Early Access Documentation:</strong> When a mechanic (such as codes or specific Special Grade drop rates) is not yet live or changes mid-patch, we say so plainly instead of publishing fabricated numbers.
+        </li>
+      </ul>
+      <h2>Editorial Standards</h2>
+      <p>
+        Every guide carries a visible <strong>Last Verified</strong> date and a Sources &amp; Editorial Verification box. We cross-check data against live Early Access gameplay, in-game creation menus, and official developer announcements. If you spot a post-patch change, please reach out via our <a href="/contact/">Contact page</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

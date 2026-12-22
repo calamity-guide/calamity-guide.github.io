@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T21:35:00+08:00",
+  "title": "Design System: CALAMITY Wiki",
+  "extensions": {
+    "colorMeta": {
+      "obsidian-base": {
+        "role": "neutral",
+        "displayName": "Obsidian Base",
+        "canonical": "#0b0c10",
+        "tonalRamp": ["#0b0c10", "#0e1015", "#13151b", "#1b1e26", "#222632", "#323848", "#707989", "#f1f3f6"]
+      },
+      "cursed-crimson": {
+        "role": "primary",
+        "displayName": "Cursed Crimson",
+        "canonical": "#c93b4b",
+        "tonalRamp": ["#280c10", "#4a151d", "#6d1c27", "#912432", "#b3303f", "#c93b4b", "#e66a78", "#fdf2f3"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Homepage hero headline." },
+      "headline": { "displayName": "Headline", "purpose": "Page section and MDX h2 headings." },
+      "title": { "displayName": "Title", "purpose": "Guide cards, hub tiles, and calculator steps." },
+      "body": { "displayName": "Body", "purpose": "Calm long-form guide prose and UI descriptions." },
+      "mono": { "displayName": "Mono", "purpose": "Tabular point budgets, patch dates, keybinds, and tags." }
+    },
+    "shadows": [
+      { "name": "modal-elevation", "value": "0 24px 48px rgba(0, 0, 0, 0.55)", "purpose": "Search modal dialog only; page cards use tonal border layering." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Button and thumbnail hover transitions." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Single high-emphasis Cursed Crimson CTA per section.",
+      "html": "<button class=\"ds-btn-primary\">Launch Build Calculator</button>",
+      "css": ".ds-btn-primary { background: #c93b4b; color: #ffffff; border: 0; border-radius: 8px; padding: 12px 20px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: #db4858; } .ds-btn-primary:focus-visible { outline: 2px solid #e66a78; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Calm obsidian action paired next to a primary CTA.",
+      "html": "<button class=\"ds-btn-secondary\">Browse 16 Guides</button>",
+      "css": ".ds-btn-secondary { background: #13151b; color: #f1f3f6; border: 1px solid #323848; border-radius: 8px; padding: 12px 20px; font-weight: 600; font-size: 14px; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; } .ds-btn-secondary:hover { background: #1b1e26; border-color: #4c5363; } .ds-btn-secondary:focus-visible { outline: 2px solid #e66a78; outline-offset: 2px; }"
+    },
+    {
+      "name": "Top Navigation Link",
+      "kind": "nav",
+      "refersTo": "surface-card",
+      "description": "Flat Maxroll-style nav link with a 2px bottom Cursed Crimson active rule.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-nav-active\" href=\"#\">Overview</a><a class=\"ds-nav-link\" href=\"#\">Build Calculator</a><a class=\"ds-nav-link\" href=\"#\">Guides</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 8px; background: #0e1015; border-bottom: 1px solid #222632; padding: 0 16px; height: 56px; align-items: center; } .ds-nav-link { position: relative; display: inline-flex; align-items: center; height: 100%; padding: 0 12px; color: #a7b0bf; text-decoration: none; font-size: 14px; font-weight: 500; } .ds-nav-link:hover { color: #f1f3f6; } .ds-nav-active { color: #f1f3f6; } .ds-nav-active::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 2px; background: #c93b4b; }"
+    },
+    {
+      "name": "Calculator Option Card",
+      "kind": "card",
+      "refersTo": "surface-card",
+      "description": "Selectable build option card sharing the single Cursed Crimson selected state.",
+      "html": "<button class=\"ds-opt ds-opt-selected\"><div class=\"ds-opt-top\"><span>Shrine</span><span class=\"ds-opt-pts\">18 pts</span></div><div class=\"ds-opt-desc\">Highest raw burst ceiling in PvP and PvE.</div></button>",
+      "css": ".ds-opt { display: block; width: 100%; text-align: left; background: #0e1015; border: 1px solid #222632; border-radius: 8px; padding: 14px; color: #f1f3f6; cursor: pointer; } .ds-opt:hover { border-color: #4c5363; background: #161922; } .ds-opt-selected { border-color: #c93b4b; background: rgba(201, 59, 75, 0.12); } .ds-opt-top { display: flex; justify-content: space-between; font-weight: 600; font-size: 14px; } .ds-opt-pts { font-family: monospace; font-size: 12px; color: #d8dde6; } .ds-opt-desc { margin-top: 6px; font-size: 12px; color: #a7b0bf; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "button-secondary",
+      "description": "Category filter button with monochrome default and Cursed Crimson active state.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip ds-chip-active\">All (16)</button><button class=\"ds-chip\">Weapons (2)</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { background: #13151b; border: 1px solid #222632; border-radius: 6px; padding: 6px 14px; color: #b7c0ce; font-family: monospace; font-size: 12px; cursor: pointer; } .ds-chip:hover { border-color: #4c5363; color: #f1f3f6; } .ds-chip-active { border-color: rgba(201, 59, 75, 0.5); background: rgba(201, 59, 75, 0.15); color: #f1f3f6; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Obsidian Shrine Codex",
+    "overview": "CALAMITY Wiki translates the disciplined, data-first dark ARPG hub architecture of Maxroll PoE2 into the Jujutsu Kaisen world of Sushi Deluxe Studios' Roblox RPG. Instead of relying on neon gradients, rainbow badges, or text-only link tables, every surface is anchored by quiet obsidian-charcoal elevation layers and custom desaturated dark-anime key art.",
+    "keyCharacteristics": [
+      "Monochrome cool-neutral obsidian/charcoal surface hierarchy (#0b0c10 -> #13151b -> #1b1e26)",
+      "Single Cursed Crimson primary accent (#c93b4b fill, #e66a78 text) with zero competing secondary UI accents",
+      "Image-anchored layout architecture: atmospheric full-bleed hero banner, 4-tile visual hub strip, 16:9 artwork guide cards, and scrimmed article/tool headers",
+      "Calm editorial prose column (72ch max measure) paired with tabular monospace numbers for build points and patch dates"
+    ],
+    "rules": [
+      {
+        "name": "The One-Signal Rule",
+        "body": "Never introduce secondary accent hues (cyan, amber, emerald, purple) into navigation, badges, headings, or calculator selection rings. Every selected option across Path, Clan, Technique, Perks, and Flaws shares the exact same Cursed Crimson border and tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Artwork-First Scrim Rule",
+        "body": "Every major page header, hub tile, and guide card pairs desaturated charcoal-and-crimson game artwork with a multi-stop gradient fading into #0b0c10 so typography always exceeds WCAG AA contrast over imagery.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep at least 90% of every viewport in neutral obsidian/charcoal tones (#0b0c10, #13151b, #1b1e26) and reserve Cursed Crimson (#c93b4b) for primary CTAs, active selections, and critical over-budget errors.",
+      "Do pair every hub tile, guide card, and top-level banner with a bespoke desaturated dark anime illustration from public/images/ and a dark charcoal gradient scrim.",
+      "Do use font-variant-numeric: tabular-nums on all build points, stat deltas, counts, and dates."
+    ],
+    "donts": [
+      "Don't add eyebrow/kicker labels above headings, gradient text, or decorative radial background glows.",
+      "Don't reintroduce cyan, amber, emerald, or purple badges/borders into UI chrome or calculator selection states.",
+      "Don't render pure text-only card grids when a verified category or guide cover image belongs at the top of the card."
+    ]
+  }
+}

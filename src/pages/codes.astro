@@ -1,0 +1,274 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import FAQSection from '@components/FAQSection.astro';
+import SourcesBox from '@components/SourcesBox.astro';
+import { ACTIVE_CODES, CODES_META, EXPIRED_CODES } from '@data/codes';
+import { SITE, SITE_IMAGES } from '@data/site';
+
+const canonicalPath = '/codes/';
+const pageTitle = `CALAMITY Roblox Codes (December 2026) — Live Status | ${SITE.titleSuffix}`;
+const pageDesc =
+  'Complete CALAMITY Roblox codes tracker for December 2026. Check active working codes, current Early Access redemption status, and where Sushi Deluxe Studios drops new codes.';
+
+const faqs = [
+  {
+    q: 'Are there any working codes for CALAMITY on Roblox right now?',
+    a: 'No. As of December 21, 2026, there are no active codes for CALAMITY because the game is still in Early Access and has not yet added an in-game code redemption menu. Any site listing secret working codes right now is sharing fake or unrelated codes.',
+  },
+  {
+    q: 'When will CALAMITY add a code redemption system?',
+    a: 'Roblox action RPGs typically add milestone, shutdown-compensation, and slot-reset codes after Early Access stabilizes or during major content milestones (such as visit/like milestones or full free release). Watch the official Discord announcements channel.',
+  },
+  {
+    q: 'Why do some codes from other games show up when searching Calamity codes?',
+    a: 'Search results frequently mix CALAMITY (Sushi Deluxe Studios’ JJK RPG) with unrelated games like Auras of Calamity or Terraria Calamity Mod. We only verify codes directly from Sushi Deluxe Studios.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'CALAMITY Roblox Codes (December 2026)',
+    description: pageDesc,
+    image: `${SITE.url}${SITE_IMAGES.codes.src}`,
+    datePublished: '2026-12-21',
+    dateModified: CODES_META.lastCheckedIso,
+    author: { '@type': 'Organization', name: `${SITE.name} Editorial Team`, url: SITE.url },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/apple-touch-icon.png` },
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'CALAMITY Codes', item: `${SITE.url}${canonicalPath}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={SITE_IMAGES.codes.src}
+  publishedTime="2026-12-21"
+  modifiedTime={CODES_META.lastCheckedIso}
+  jsonLd={jsonLd}
+>
+  <div data-pagefind-body>
+    <!-- Atmospheric Codes Banner -->
+    <section class="relative overflow-hidden border-b border-slate-800 bg-[#0b0c10]">
+      <div class="pointer-events-none absolute inset-0">
+        <img
+          src={SITE_IMAGES.codes.src}
+          alt=""
+          width="1600"
+          height="900"
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover object-center opacity-50"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b0c10] via-[#0b0c10]/88 to-[#0b0c10]/35" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0c10] via-transparent to-[#0b0c10]/55" />
+      </div>
+
+      <div class="relative mx-auto max-w-5xl px-4 py-9 sm:px-6 lg:py-11">
+        <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-1.5 font-mono text-xs text-slate-400">
+          <a href="/" class="transition-colors hover:text-stone-100">Home</a>
+          <span class="text-slate-600">/</span>
+          <span class="text-slate-300">Codes</span>
+        </nav>
+
+        <div class="max-w-3xl">
+          <h1 class="font-display text-3xl font-bold text-stone-100 sm:text-4xl">
+            CALAMITY Roblox Codes (December 2026)
+          </h1>
+          <p class="mt-3 text-base leading-relaxed text-slate-300">
+            {CODES_META.statusSummary}
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-slate-400">
+            <span class="inline-flex items-center gap-2 rounded bg-[#13151b]/90 px-2.5 py-1 text-slate-200 ring-1 ring-slate-700/80">
+              <span class="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>
+              Checked {CODES_META.lastCheckedHuman}
+            </span>
+            <span>Developer: {SITE.developer}</span>
+            <span class="text-slate-600">·</span>
+            <span>Active Codes: {ACTIVE_CODES.length}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10">
+      <!-- Status Callout -->
+      <section class="surface-elevated p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-lg font-bold text-stone-100">{CODES_META.statusHeadline}</h2>
+          <span class="rounded border border-slate-700 bg-[#0e1015] px-2.5 py-0.5 font-mono text-xs text-slate-300">
+            Active Count: {ACTIVE_CODES.length}
+          </span>
+        </div>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+          We never list fabricated or clickbait <strong class="text-stone-100">codes for CALAMITY</strong>. Because this CALAMITY Roblox game uses a <strong class="text-stone-100">20-point character creation system</strong> instead of random technique spinning, future codes are most likely to grant <strong class="text-stone-100">Yen, EXP boosts, slot resets, or shutdown compensation</strong> once the developers enable redemption.
+        </p>
+      </section>
+
+      <!-- Active Codes Table / Empty State -->
+      <section class="mt-9">
+        <h2 class="font-display text-xl font-bold text-stone-100">Active Working Codes</h2>
+        {ACTIVE_CODES.length > 0 ? (
+          <div class="mt-4 space-y-3">
+            {ACTIVE_CODES.map((c) => (
+              <div class="surface-card flex flex-wrap items-center justify-between gap-3 p-4">
+                <div>
+                  <div class="font-mono text-base font-bold text-stone-100">{c.code}</div>
+                  <div class="text-sm text-slate-300">{c.reward}</div>
+                </div>
+                <button
+                  type="button"
+                  class="copy-code-btn btn-primary cursor-pointer px-3.5 py-2 font-mono text-xs"
+                  data-code={c.code}
+                >
+                  Copy Code
+                </button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="mt-4 surface-card p-5 text-sm text-slate-300">
+            <p>
+              <strong class="text-stone-100">0 active codes</strong> as of <strong class="text-stone-100">{CODES_META.lastCheckedHuman}</strong>. Bookmark this page or check our{' '}
+              <a href="/guides/trello-and-discord/" class="text-stone-100 underline decoration-rose-400/70 underline-offset-3 hover:text-rose-400">
+                CALAMITY Trello &amp; Discord guide
+              </a>{' '}
+              to monitor official announcements directly.
+            </p>
+          </div>
+        )}
+      </section>
+
+      {EXPIRED_CODES.length > 0 && (
+        <section class="mt-8">
+          <h2 class="font-display text-xl font-bold text-stone-100">Expired Codes</h2>
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400">
+            {EXPIRED_CODES.map((c) => (
+              <li><code class="text-slate-200">{c.code}</code> — {c.reward}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <!-- Visual Quick Next Steps -->
+      <section class="mt-10 grid gap-4 sm:grid-cols-2">
+        <a
+          href="/tools/build-calculator/"
+          class="surface-card group flex overflow-hidden transition-colors hover:border-slate-600 hover:bg-[#171a22]"
+        >
+          <div class="relative w-28 shrink-0 overflow-hidden border-r border-slate-800 bg-[#0e1015] sm:w-36">
+            <img
+              src={SITE_IMAGES.buildCalculator.src}
+              alt={SITE_IMAGES.buildCalculator.alt}
+              width="280"
+              height="180"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-4">
+            <h3 class="font-display text-base font-bold text-stone-100">Plan Your 20-Point Slot</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+              Maximize your starting points with Big Three Clan discounts and safe Flaws—no spin codes needed.
+            </p>
+          </div>
+        </a>
+
+        <a
+          href="/guides/how-to-level-up/"
+          class="surface-card group flex overflow-hidden transition-colors hover:border-slate-600 hover:bg-[#171a22]"
+        >
+          <div class="relative w-28 shrink-0 overflow-hidden border-r border-slate-800 bg-[#0e1015] sm:w-36">
+            <img
+              src={SITE_IMAGES.howToLevelUp.src}
+              alt={SITE_IMAGES.howToLevelUp.alt}
+              width="280"
+              height="180"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+            />
+          </div>
+          <div class="p-4">
+            <h3 class="font-display text-base font-bold text-stone-100">Fast Leveling &amp; Raid Route</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+              Farm Cursed Warehouse Raids, Tundra Veils, and NPC Vouchers concurrently from hour one.
+            </p>
+          </div>
+        </a>
+      </section>
+
+      <!-- How to Get Free Advantage Without Codes -->
+      <section class="wiki-prose mt-10">
+        <h2>How to Progress Faster While Waiting for Codes</h2>
+        <p>
+          Since you cannot redeem free spins or Yen codes yet, the biggest early-game advantage comes from optimizing your initial build and EXP routing:
+        </p>
+        <ul>
+          <li>
+            <strong>Pick No Lineage (+10% EXP)</strong> if you want the fastest leveling speed without Big Three stat penalties—test combinations in our{' '}
+            <a href="/tools/build-calculator/">20-Point Build Calculator</a>.
+          </li>
+          <li>
+            <strong>Farm Cursed Warehouse Raids &amp; High-Zone Veils:</strong> Press <kbd class="kbd-badge">J</kbd> to open your Journal, join group raids, and raise Veils with <kbd class="kbd-badge">C</kbd>. See our{' '}
+            <a href="/guides/how-to-level-up/">Fast Leveling Guide</a>.
+          </li>
+          <li>
+            <strong>Collect NPC Vouchers alongside EXP:</strong> Never grind max level before starting your{' '}
+            <a href="/guides/grade-progression-and-vouches/">Grade Progression &amp; Vouchers</a> loop.
+          </li>
+        </ul>
+      </section>
+
+      <FAQSection faqs={faqs} />
+      <SourcesBox
+        updatedDate={CODES_META.lastCheckedIso}
+        sources={[
+          { label: 'Official Roblox Description & Early Access Client', note: 'Confirmed no active code redemption UI as of December 21, 2026.' },
+          { label: 'Sushi Deluxe Studios Discord Announcements', note: 'Monitored for shutdown compensation and milestone code drops.' },
+        ]}
+      />
+    </div>
+  </div>
+
+  <script is:inline>
+    document.querySelectorAll('.copy-code-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-code');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = orig), 1800);
+        } catch {}
+      });
+    });
+  </script>
+</BaseLayout>

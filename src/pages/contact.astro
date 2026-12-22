@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`Contact & Editorial Corrections | ${SITE.titleSuffix}`}
+  description="Submit CALAMITY Roblox patch corrections, verified code tips, or DMCA/takedown requests to the calamity.click editorial team."
+  canonicalPath="/contact/"
+>
+  <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6" data-pagefind-body>
+    <h1 class="font-display text-3xl font-bold text-stone-100">Contact &amp; Editorial Corrections</h1>
+    <div class="wiki-prose mt-6">
+      <p>
+        Because <strong>CALAMITY</strong> receives frequent Early Access balance updates, player reports help keep our Build Calculator and Wiki tables accurate.
+      </p>
+
+      <div class="surface-elevated my-6 p-5 not-prose">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Direct Editorial Email</div>
+        <a
+          href={`mailto:${SITE.contactEmail}`}
+          class="mt-1 inline-block font-mono text-xl font-bold text-stone-100 underline decoration-rose-500/80 underline-offset-4 transition-colors hover:text-rose-400"
+        >
+          {SITE.contactEmail}
+        </a>
+        <p class="mt-2 text-xs text-slate-400">
+          We review patch updates, build point corrections, and rights requests promptly.
+        </p>
+      </div>
+
+      <h2>What to Include in a Patch Correction</h2>
+      <ul>
+        <li>The URL of the page on <code>calamity.click</code> that needs updating.</li>
+        <li>The exact in-game value (for example, updated Technique cost, Clan stat modifier, Perk/Flaw effect, or new Weapon crafting recipe).</li>
+        <li>Optional proof (screenshot or clip from the current Early Access patch or official Discord changelog).</li>
+      </ul>
+
+      <h2>Copyright &amp; DMCA Requests</h2>
+      <p>
+        If you are a developer, rights holder, or content creator requesting attribution adjustments or content removal, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> with the subject line <code>[DMCA / Rights Request]</code> and the relevant URL(s).
+      </p>
+    </div>
+  </div>
+</BaseLayout>
