@@ -1,8 +1,8 @@
 export const SITE = {
   name: 'CALAMITY Wiki',
   titleSuffix: 'CALAMITY Roblox Wiki',
-  domain: 'calamity.click',
-  url: 'https://calamity.click',
+  domain: 'calamity-guide.github.io',
+  url: 'https://calamity-guide.github.io',
   tagline: 'Interactive 20-Point Build Calculator, Cursed Techniques, Weapons & Verified Guides for CALAMITY on Roblox.',
   description:
     'Unofficial CALAMITY Roblox wiki by players: interactive 20-point Build Calculator, Playful Cloud & Cursed Tools guide, Clans, Cursed Techniques tier list, Grade progression, and live Codes tracker for Sushi Deluxe Studios’ JJK RPG.',

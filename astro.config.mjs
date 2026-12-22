@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const siteUrl = (process.env.SITE_URL || 'https://calamity.click').replace(/\/$/, '');
+const siteUrl = (process.env.SITE_URL || 'https://calamity-guide.github.io').replace(/\/$/, '');
 
 export default defineConfig({
   site: siteUrl,
