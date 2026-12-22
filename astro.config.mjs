@@ -14,7 +14,13 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
-        return !pathname.startsWith('/404');
+        return ![
+          '/404',
+          '/contact/',
+          '/disclaimer/',
+          '/privacy/',
+          '/terms/',
+        ].some((excluded) => pathname.startsWith(excluded));
       },
     }),
   ],
