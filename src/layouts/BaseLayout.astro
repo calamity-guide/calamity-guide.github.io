@@ -3,8 +3,6 @@ import '../styles/global.css';
 import SEOHead from '@components/SEOHead.astro';
 import Header from '@components/Header.astro';
 import Sidebar from '@components/Sidebar.astro';
-import AdNative from '@components/AdNative.astro';
-import AdBanner from '@components/AdBanner.astro';
 import Footer from '@components/Footer.astro';
 
 interface Props {
@@ -29,11 +27,6 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 <html lang="en">
   <head>
     <SEOHead {...props} />
-    <script
-      is:inline
-      data-cfasync="false"
-      src="https://bauval.org/14/fb7a52246b90b44d3f11d8fe56ad6eb1"
-    ></script>
     {adsenseClient && (
       <script
         is:inline
@@ -63,8 +56,6 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
       <main class="flex-1">
         <slot />
       </main>
-      <AdNative />
-      <AdBanner />
       <Footer />
     </div>
     {cfBeacon && (
