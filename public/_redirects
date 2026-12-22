@@ -1,0 +1,15 @@
+# Short & common alias URL redirects (Cloudflare Pages / Workers Static Assets)
+/build-calculator       /tools/build-calculator/             301
+/build-calculator/      /tools/build-calculator/             301
+/calculator             /tools/build-calculator/             301
+/calculator/            /tools/build-calculator/             301
+/tier-list              /guides/tier-list/                   301
+/tier-list/             /guides/tier-list/                   301
+/playful-cloud          /guides/how-to-get-playful-cloud/    301
+/playful-cloud/         /guides/how-to-get-playful-cloud/    301
+/weapons                /guides/weapons-and-cursed-tools/    301
+/weapons/               /guides/weapons-and-cursed-tools/    301
+/discord                /guides/trello-and-discord/          301
+/discord/               /guides/trello-and-discord/          301
+/trello                 /guides/trello-and-discord/          301
+/trello/                /guides/trello-and-discord/          301

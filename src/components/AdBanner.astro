@@ -1,0 +1,39 @@
+<div class="mx-auto my-6 flex max-w-6xl justify-center px-4 sm:px-6 lg:px-8" data-pagefind-ignore>
+  <div
+    id="ad-banner-slot"
+    class="flex min-h-[250px] w-full max-w-[300px] items-center justify-center overflow-hidden md:min-h-[90px] md:max-w-[728px]"
+    aria-label="Advertisement"
+  ></div>
+</div>
+
+<script is:inline>
+  (() => {
+    const slot = document.getElementById('ad-banner-slot');
+    if (!slot || slot.dataset.loaded === '1') return;
+    slot.dataset.loaded = '1';
+
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+    const config = isDesktop
+      ? {
+          key: '7bc4255feab27de640837a50a2a692c0',
+          format: 'iframe',
+          height: 90,
+          width: 728,
+          params: {},
+        }
+      : {
+          key: 'd8805f467699a084ce07b5732bb56205',
+          format: 'iframe',
+          height: 250,
+          width: 300,
+          params: {},
+        };
+
+    window.atOptions = config;
+
+    const script = document.createElement('script');
+    script.setAttribute('data-cfasync', 'false');
+    script.src = `https://bauval.org/22/${config.key}`;
+    slot.appendChild(script);
+  })();
+</script>
