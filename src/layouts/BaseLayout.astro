@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SEOHead from '@components/SEOHead.astro';
 import Header from '@components/Header.astro';
 import Sidebar from '@components/Sidebar.astro';
+import AdBanner from '@components/AdBanner.astro';
 import Footer from '@components/Footer.astro';
 
 interface Props {
@@ -62,6 +63,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
       <main class="flex-1">
         <slot />
       </main>
+      <AdBanner />
       <Footer />
     </div>
     {cfBeacon && (
