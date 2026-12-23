@@ -16,10 +16,11 @@ const allGuides = (await getCollection('guides')).sort((a, b) => a.data.order - 
 const categoryKeys = Object.keys(GUIDE_CATEGORIES) as GuideCategoryKey[];
 
 const jumpLinks = [
-  { label: '20-Point Build Calculator', href: '/tools/build-calculator/' },
+  { label: 'Iron Ore, Pit Bones & Materials', href: '/guides/crafting-and-materials/' },
   { label: 'How to Get Playful Cloud', href: '/guides/how-to-get-playful-cloud/' },
+  { label: 'Sealbreaker Gauntlets & Armor', href: '/guides/accessories-and-armor/' },
+  { label: '20-Point Build Calculator', href: '/tools/build-calculator/' },
   { label: 'Cursed Techniques Tier List', href: '/guides/tier-list/' },
-  { label: 'CALAMITY Codes Status', href: '/codes/' },
 ];
 
 const primaryFeature = {
@@ -35,6 +36,20 @@ const primaryFeature = {
 
 const secondaryFeatures = [
   {
+    href: '/guides/crafting-and-materials/',
+    title: 'Crafting Materials: Iron Ore, Pit Bones & Mammoth Plates',
+    category: 'Farming & Drops',
+    image: SITE_IMAGES.craftingMaterials.src,
+    alt: SITE_IMAGES.craftingMaterials.alt,
+  },
+  {
+    href: '/guides/accessories-and-armor/',
+    title: 'Accessories & Armor: Sealbreaker Gauntlets & Gear',
+    category: 'Gear & Armor',
+    image: SITE_IMAGES.accessoriesArmor.src,
+    alt: SITE_IMAGES.accessoriesArmor.alt,
+  },
+  {
     href: '/tools/build-calculator/',
     title: '20-Point Build Calculator & Slot Planner',
     category: 'Interactive Tool',
@@ -47,20 +62,6 @@ const secondaryFeatures = [
     category: 'Rankings',
     image: SITE_IMAGES.tierList.src,
     alt: SITE_IMAGES.tierList.alt,
-  },
-  {
-    href: '/guides/map-and-bosses/',
-    title: 'Map Landmarks, Veils & Bosses (Mahoraga, Toji, Hanami)',
-    category: 'World & Bosses',
-    image: SITE_IMAGES.mapBosses.src,
-    alt: SITE_IMAGES.mapBosses.alt,
-  },
-  {
-    href: '/guides/grade-progression-and-vouches/',
-    title: 'Grade Progression, NPC Vouchers & Sparring Circle',
-    category: 'Progression',
-    image: SITE_IMAGES.gradeProgression.src,
-    alt: SITE_IMAGES.gradeProgression.alt,
   },
 ];
 
@@ -115,7 +116,7 @@ const jsonLd = [
 ---
 
 <BaseLayout
-  title={`CALAMITY Roblox Wiki, 20-Point Build Calculator & Guides | ${SITE.domain}`}
+  title="CALAMITY Roblox Wiki — Build Calculator, Tier List & Guides"
   description={SITE.description}
   canonicalPath="/"
   jsonLd={jsonLd}

@@ -10,8 +10,8 @@ export const SITE = {
   gameName: 'CALAMITY',
   developer: 'Sushi Deluxe Studios',
   earlyAccessDate: '2026-12-16',
-  lastUpdatedIso: '2026-12-22',
-  lastUpdatedHuman: 'December 22, 2026',
+  lastUpdatedIso: '2026-12-23',
+  lastUpdatedHuman: 'December 23, 2026',
   officialLinks: {
     robloxSearch: 'https://www.roblox.com/discover/?Keyword=CALAMITY',
     discordInvite: 'https://discord.gg/calamitygame',
@@ -240,6 +240,11 @@ const SLUG_IMAGE_MAP: Record<string, { src: string; alt: string }> = {
   'ranked-pvp-guide': SITE_IMAGES.rankedPvp,
   'perma-death-and-lives': SITE_IMAGES.permaDeath,
   'reverse-cursed-technique': SITE_IMAGES.reverseCursedTechnique,
+  'how-to-get-pit-bones': SITE_IMAGES.sskIsoh,
+  'how-to-get-iron-ore': SITE_IMAGES.craftingMaterials,
+  'how-to-get-mammoth-plate': SITE_IMAGES.mapBosses,
+  'how-to-get-inventory-curse': SITE_IMAGES.weapons,
+  'how-to-get-sealbreaker-gauntlets': SITE_IMAGES.accessoriesArmor,
 };
 
 export function getGuideCover(slug: string, category: GuideCategoryKey): { src: string; alt: string } {
