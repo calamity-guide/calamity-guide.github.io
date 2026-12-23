@@ -2,10 +2,10 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import FAQSection from '@components/FAQSection.astro';
 import SourcesBox from '@components/SourcesBox.astro';
+import SidebarAd from '@components/SidebarAd.astro';
 import {
   GUIDE_CATEGORIES,
   SITE,
-  SITE_IMAGES,
   getGuideCover,
   type GuideCategoryKey,
 } from '@data/site';
@@ -175,8 +175,8 @@ const metaTitle =
       </div>
     </section>
 
-    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_256px]">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div class="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px] 2xl:gap-10">
         <!-- Main Reading Column -->
         <article class="min-w-0">
           <!-- Collapsible TOC (< xl so 1024-1279px laptops never squeeze reading width) -->
@@ -272,35 +272,8 @@ const metaTitle =
               </div>
             )}
 
-            <!-- Visual Build Calculator Card -->
-            <div class="surface-card overflow-hidden">
-              <div class="relative h-28 overflow-hidden border-b border-slate-800 bg-[#0e1015]">
-                <img
-                  src={SITE_IMAGES.buildCalculator.src}
-                  alt={SITE_IMAGES.buildCalculator.alt}
-                  width="480"
-                  height="240"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-full w-full object-cover"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#13151b] via-[#13151b]/30 to-transparent" />
-              </div>
-              <div class="p-4">
-                <h3 class="font-display text-base font-bold text-stone-100">
-                  20-Point Build Calculator
-                </h3>
-                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
-                  Plan your Path, Clan discounts, Cursed Technique, Perks, and Flaws before locking your slot.
-                </p>
-                <a
-                  href="/tools/build-calculator/"
-                  class="btn-primary mt-3.5 w-full px-3 py-2 text-xs"
-                >
-                  Open Build Calculator →
-                </a>
-              </div>
-            </div>
+            <!-- 300x250 Sidebar Ad -->
+            <SidebarAd />
 
             <div class="surface-card p-4">
               <div class="text-xs font-semibold uppercase tracking-wider text-slate-300">
